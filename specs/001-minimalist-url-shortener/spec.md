@@ -77,7 +77,12 @@ Users must not be able to create short links for obviously invalid inputs and sh
 - **FR-005**: The system MUST document and expose the expected data lifecycle: in-memory storage is intentionally ephemeral and data can be lost on service restart.
   - _Acceptance_: After a full service restart, previously created short links no longer resolve.
 
-- **FR-006**: The system MAY allow users to specify a custom alias for a short link. [NEEDS CLARIFICATION: support for custom aliases not specified — allow, disallow, or allow with rules?]
+- **FR-006**: The system MAY allow users to specify a custom alias for a short link. For v1 the system **supports** custom aliases using "first-come-wins" semantics.
+  - Alias rules: must match `^[A-Za-z0-9_-]{3,64}$` (3–64 characters; letters, digits, underscore, hyphen).
+  - Aliases are case-sensitive ("Foo" != "foo").
+  - If a requested alias is already in use the API MUST respond with `409 Conflict` and a descriptive error.
+
+  _Acceptance_: Given a valid custom alias not already used, when shortening with the alias, then the system creates a short link using that alias. Given a custom alias already in use, when shortening with the alias, then the system returns `409 Conflict` and does not create a new short link.
 
 ### Key Entities _(include if feature involves data)_
 
