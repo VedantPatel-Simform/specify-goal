@@ -1,50 +1,52 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+
+- Version change: 0.0.0 → 0.1.0
+- Modified principles: added Express.js backend-focused principles
+- Added sections: Security & Deployment
+- Removed sections: none
+- Templates requiring updates: [.specify/templates/spec-template.md](.specify/templates/spec-template.md) ⚠ pending
+- Follow-up TODOs: RATIFICATION_DATE unknown → TODO(RATIFICATION_DATE)
+-->
+
+# Express Backend Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Minimal, Maintainable APIs
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All public HTTP endpoints MUST be small, well-scoped, and documented. Each route handler MUST do one clear thing and delegate business logic to application services. Rationale: small handlers are easier to test, review, and reason about.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Test-First Development (NON-NEGOTIABLE)
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Unit tests for services and integration tests for HTTP routes MUST be added before or alongside implementation. Tests MUST be automated and runnable in CI. Rationale: prevents regressions and ensures contract stability.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Explicit Types and Defensive Contracts
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Use TypeScript with explicit types for request/response shapes, services, and configs. Avoid `any`. Validate incoming data at the boundary (e.g., `zod`, `ajv`). Rationale: clear types reduce runtime bugs and improve developer ergonomics.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Observability and Structured Logging
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+All services MUST emit structured logs (JSON) with correlation IDs for requests. Export basic metrics (request counts, latencies, error rates) and integrate with a metrics backend. Rationale: Enables debugging and SLO monitoring.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Security and Least Privilege
+
+Secrets MUST be stored in environment variables or a secrets manager. Sanitize inputs, use safe defaults for CORS, rate limiting, and auth. Perform dependency vulnerability checks regularly. Rationale: reduce attack surface.
+
+## Security & Deployment
+
+All deployments MUST pass security and lint checks before release. Container images (if used) MUST be minimal and scanned. CI pipelines MUST include steps for tests, linting, type checks, and vulnerability scanning. Rationale: keep releases reliable and secure.
+
+## Development Workflow
+
+- Pull requests require one approving reviewer and passing CI checks (tests, types, lint).
+- Use feature branches and squash-merge with descriptive commit messages.
+- Backwards-incompatible API changes MUST follow a documented deprecation plan: announce, provide migration guide, and bump major version.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All changes to this constitution MUST be proposed via a documented PR describing the change, rationale, and migration steps. Amendments require at least one approver familiar with architecture and one maintainer approval.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 0.1.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last Amended**: 2026-05-05
+
+<!-- End of constitution -->
